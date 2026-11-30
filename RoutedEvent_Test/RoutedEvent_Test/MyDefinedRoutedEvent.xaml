@@ -1,0 +1,22 @@
+﻿<Window x:Class="RoutedEvent_Test.MyDefinedRoutedEvent"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RoutedEvent_Test"
+        mc:Ignorable="d"
+        Title="MyDefinedRoutedEvent" Height="450" Width="800"
+        local:MyButton.LongPress="MyButton_LongPress"
+        Unloaded="Window_Unloaded">
+    <Grid local:MyButton.LongPress="MyButton_LongPress">
+        <StackPanel local:MyButton.LongPress="MyButton_LongPress" local:MyAddEvent.MyClick="TextBlock_MyClick">
+            <local:MyButton Content="自定义的路由事件" LongPress="MyButton_LongPress" Click="MyButton_Click"/>
+            <TextBlock Name="text1"/>
+            <TextBlock Name="text2"/>
+            <Button Content="附加事件 点击我来触发附加事件" Click="Button_Click" />
+            <TextBlock Name="text3" local:MyAddEvent.MyClick="TextBlock_MyClick"/>
+            <Button Content="类处理程序" Click="Button_Click_1"/>
+            <TextBlock Name="text4" />
+        </StackPanel>
+    </Grid>
+</Window>

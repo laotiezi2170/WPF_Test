@@ -1,0 +1,26 @@
+﻿<Window x:Class="ControlClass_Test.RangeClass_Test"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ControlClass_Test"
+        mc:Ignorable="d"
+        Title="RangeClass_Test" Height="450" Width="800">
+    <Grid>
+        <StackPanel>
+            <Slider Minimum="10" Value="50" Maximum="10000" Orientation="Horizontal" TickFrequency="10" IsSnapToTickEnabled="True"  ValueChanged="Slider_ValueChanged"/>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="value : "/>
+                <Label Content="50" Name="valueLab"     />
+            </StackPanel>
+            <ProgressBar Minimum="0" Maximum="100" Value="0" Name="progress" MinHeight="20"/>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="当前进度加载到： "/>
+                <Label Content="0%" Name="valueLab2"     />
+            </StackPanel>
+            <RepeatButton Content="点击进度条加载进度" Delay="200" Interval="50" Click="RepeatButton_Click"/>
+            <DatePicker/>
+            <Calendar/>
+        </StackPanel>
+    </Grid>
+</Window>

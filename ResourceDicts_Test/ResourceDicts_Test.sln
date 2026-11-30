@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ResourceDicts_Test", "ResourceDicts_Test\ResourceDicts_Test.csproj", "{61693922-E11A-4547-9E0A-8F409994199D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{61693922-E11A-4547-9E0A-8F409994199D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61693922-E11A-4547-9E0A-8F409994199D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61693922-E11A-4547-9E0A-8F409994199D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61693922-E11A-4547-9E0A-8F409994199D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0D14A677-9436-47F8-B29F-F800AE96A0E8}
+	EndGlobalSection
+EndGlobal

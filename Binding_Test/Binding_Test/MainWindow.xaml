@@ -1,0 +1,64 @@
+﻿<Window x:Class="Binding_Test.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:local="clr-namespace:Binding_Test"
+        mc:Ignorable="d"
+        Title="我的窗口" Height="450" Width="800">
+    <Window.Resources>
+        <sys:String x:Key="str1">123</sys:String>
+    </Window.Resources>
+    <Grid>
+        <StackPanel>
+            <!--创建StackPanel的DataContext -->
+            <StackPanel.DataContext>
+                <local:Person MyName="杨鹏" Id="1234" Age="15"/>
+            </StackPanel.DataContext>
+            <!--逻辑层的绑定-->
+            <TextBox Name="box"/>
+            <Button Content="绑定" Click="Button_Click"/>
+            <!--控件层的绑定 xaml中绑定语法的实现-->
+            <TextBox Name="box1" Text="{Binding ElementName=slider1, Path=Value,Mode=TwoWay}"/>
+            <Slider Name="slider1" Minimum="10" Maximum="200"/>
+            <!--控件层的绑定 xaml中绑定语法的实现 path 隐藏的写法-->
+            <TextBox Name="box2" Text="{Binding Value, ElementName=slider2}"/>
+            <Slider Name="slider2" Minimum="10" Maximum="200"/>
+            <!--path 的多级路径 就是. 模式只能是单条路径源到目标 这里索引器后面的点可以省略掉 -->
+            <TextBox Name="box3" Text="12345"/>
+            <TextBox Name="box4" Text="{Binding ElementName=box3, Path=Text.[1],Mode=OneWay}"/>
+            <TextBox Name="box5"/>
+            <TextBox Name="box6" Text="{Binding mystring}"/>
+            <Button Content="分隔符"/>
+            <!--source的来源1 datacontext 没有指定source 自己去UI树中查找哪个对象有这个属性并赋值-->
+            <TextBox Text="{Binding Path=MyName}"/>
+            <TextBox Text="{Binding Path=Age}"/>
+            <TextBox Text="{Binding Path=Id}"/>
+
+            <StackPanel>
+                <!--创建StackPanel的DataContext -->
+                <StackPanel.DataContext>
+                    <sys:String>Hello</sys:String>
+                </StackPanel.DataContext>
+                <!--source  datacontext绑定 UI树的数据上下文一直传递下来的 如果该模块没有给自己的datacontext赋值，就沿用UI树传递下来的datacontext-->
+                <Button Content="datacontext绑定sources"/>
+                <TextBox  Text="{Binding Mode=OneWay}"/>
+                <!--source  使用数据字典来指定sources-->
+                <Button Content="使用数据字典来指定sources"/>
+                <TextBox  Text="{Binding Source={StaticResource str1},Path=.}"/>
+                <!--source  使用relativesource来指定sources，先指定路径，指定relativesource的查找模式-->
+                <!--FindAncestor模式 从父类中查找指定类型 指定属性的值-->
+                <Button Content="relativesource的FindAncestor模式"/>
+                <TextBox  Text="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type Window}},Path=Title}"/>
+                <!--Self模式 指定该控件自己属性的值-->
+                <Button Content="relativesource的Self模式"/>
+                <TextBox  Text="{Binding RelativeSource={RelativeSource Mode=Self},Path=FontSize}"/>
+
+
+            </StackPanel>
+
+        </StackPanel>
+        
+    </Grid>
+</Window>

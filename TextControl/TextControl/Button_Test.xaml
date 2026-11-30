@@ -1,0 +1,35 @@
+﻿<Window x:Class="ControlClass_Test.Button_Test"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ControlClass_Test"
+        mc:Ignorable="d"
+        Title="Button_Test" Height="450" Width="800">
+    <Grid>
+        <ScrollViewer>
+            <StackPanel>
+                <Button Name="enter" IsDefault="True" Content="测试enter进入按钮" IsEnabled="True" Click="enterBtu_Click"/>
+                <Button Name="esc" IsCancel="True" Content="测试esc进入按钮" IsEnabled="True" Click="escBtu_Click"/>
+                <Button Content="这是button里面显示声明tooltip的按钮">
+                    <Button.ToolTip>
+                        <ToolTip Placement="Mouse">
+                            <TextBlock Text="功能1"/>
+                        </ToolTip>
+                    </Button.ToolTip>
+                </Button>
+                <Button Content="这是button里面通过附加属性设置tooltip的按钮" ToolTipService.Placement="Mouse" ToolTipService.ToolTip="功能2"/>
+                <RepeatButton Content="重复按钮测试效果" Delay="500" Interval="100" Click="RepeatButton_Click"/>
+                <ToggleButton Content="切换按钮" IsChecked="True"/>
+                <CheckBox IsChecked="False"  Content="香蕉"/>
+                <CheckBox IsChecked="False"  Content="橘子"/>
+                <CheckBox IsChecked="False"  Content="葡萄"/>
+                <RadioButton GroupName="蔬菜类" Content="青菜"/>
+                <RadioButton GroupName="蔬菜类" Content="白菜"/>
+                <RadioButton GroupName="蔬菜类" Content="芥菜"/>
+
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

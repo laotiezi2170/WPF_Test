@@ -1,0 +1,45 @@
+﻿<Window x:Class="ControlClass_Test.BarClass_Test"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ControlClass_Test"
+        mc:Ignorable="d"
+        Title="BarClass_Test" Height="450" Width="800">
+    <Grid>
+        <DockPanel>
+            <Menu DockPanel.Dock="Top">
+                <MenuItem Header="文件">
+                    <MenuItem Header="打开" IsCheckable="True" IsChecked="True"/>
+                    <MenuItem Header="关闭"/>
+                    <MenuItem Header="保存"/>
+                </MenuItem>
+                <MenuItem >
+                    <MenuItem.Header>
+                        <TextBlock Text="设置"/>
+                    </MenuItem.Header>
+                    <MenuItem Header="版本"/>
+                    <MenuItem Header="关于"/>
+                </MenuItem>
+            </Menu>
+            <StatusBar DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+                <StatusBarItem Content="运行中"/>
+                <Separator/>
+                <StatusBarItem Content="连接1成功"/>
+                <Separator/>
+                <StatusBarItem Content="连接2成功"/>
+            </StatusBar>
+            <ToolBar DockPanel.Dock="Left" HorizontalAlignment="Left"  VerticalAlignment="Stretch">
+                <StackPanel>
+                    <TextBlock Text="打开"/>
+                    <Button Content="关闭"/>
+                    <Button Content="保存"/>
+                    <Separator/>
+                    <Button Content="退出"/>
+                </StackPanel>
+                
+            </ToolBar>
+            
+        </DockPanel>
+    </Grid>
+</Window>

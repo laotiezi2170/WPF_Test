@@ -1,0 +1,34 @@
+﻿<Window x:Class="MarkUpExtension_Test.MyWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        xmlns:local="clr-namespace:MarkUpExtension_Test"
+        mc:Ignorable="d"
+        Height="450" Width="800">
+    <Window.Resources>
+        <SolidColorBrush x:Key="StaticBrush" x:Shared ="true"  Color="Red" x:Name="brush1"/>
+        <SolidColorBrush x:Key="DyBrush" Color="Red" x:Name="brush2"/>
+        <sys:Double x:Key="DefaultFontSize" >25.2</sys:Double>
+        <Style x:Key="NullStyle" TargetType="Button" > 
+            <Setter Property="Background" Value="{x:Null}"/>
+        </Style>
+        <x:Array x:Key="水果类" Type="{x:Type TypeName=sys:String}">
+            <sys:String>苹果</sys:String>
+            <sys:String>香蕉</sys:String>
+            <sys:String>葡萄</sys:String>
+        </x:Array>
+    </Window.Resources>
+    <Grid>
+        <StackPanel>
+            <Button  Background="{StaticResource ResourceKey=StaticBrush}" FontSize="{StaticResource DefaultFontSize}" Content="这个是测试静态资源的" Click="Button_Click"/>
+            <Button Background="{DynamicResource ResourceKey=DyBrush}" FontSize="{ StaticResource DefaultFontSize}" Content="这个是测试动态态资源的" Click="Button_Click_1"/>
+            <Button Style="{StaticResource NullStyle}"  Content="这个是测试x:null的"/>
+            <Button   Content="这个是对比x:null的"/>
+            <ListBox ItemsSource="{StaticResource 水果类}"/>
+            <Button HorizontalAlignment="{x:Static HorizontalAlignment.Center}"  Content="这个是测试引用static变量的的"/>
+        </StackPanel>
+    </Grid>
+</Window>

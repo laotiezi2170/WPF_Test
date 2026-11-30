@@ -1,0 +1,30 @@
+﻿<Window x:Class="ContentControlClass_Test.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ContentControlClass_Test"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <StackPanel>
+            <Button Name="enterBtu" IsDefault="True" Content="Enter" IsEnabled="True" Click="enterBtu_Click"/>
+            <Button Name="escBtu" IsCancel="True" Content="Esc" IsEnabled="True" Click="escBtu_Click"/>
+            <Label Name="label1" Content="Text_T选择" Target="{Binding ElementName=text}" />
+            <TextBox Name="text" Text="这是Textbox" />
+            <Label Name="label2" >
+                <TextBlock Text="123456" TextWrapping="WrapWithOverflow"/>
+            </Label>
+            <PasswordBox />
+            <Button Content="这是button里面显示声明tooltip的按钮">
+                <Button.ToolTip>
+                    <ToolTip Placement="Mouse">
+                        <TextBlock Text="功能1"/>
+                    </ToolTip>
+                </Button.ToolTip>
+            </Button>
+            <Button Content="这是button里面通过附加属性设置tooltip的按钮" ToolTipService.Placement="Mouse" ToolTipService.ToolTip="功能2"/>
+            
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Blend for Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlClass_Test", "TextControl\ControlClass_Test.csproj", "{6A4D402C-1CF3-4C7C-AFD0-791A00E60886}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6A4D402C-1CF3-4C7C-AFD0-791A00E60886}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A4D402C-1CF3-4C7C-AFD0-791A00E60886}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A4D402C-1CF3-4C7C-AFD0-791A00E60886}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A4D402C-1CF3-4C7C-AFD0-791A00E60886}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A9581BB6-27BD-48C6-B7ED-1866F403671C}
+	EndGlobalSection
+EndGlobal

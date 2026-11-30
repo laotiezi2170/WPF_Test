@@ -1,0 +1,97 @@
+﻿<Window x:Class="MyObservableCollection_Test.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MyObservableCollection_Test"
+        mc:Ignorable="d"
+        xmlns:componentmodel="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        Name="w1"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <CollectionViewSource x:Key="speople" Source="{Binding p1.people}">
+            <CollectionViewSource.SortDescriptions>
+                <componentmodel:SortDescription PropertyName="Age" Direction="Descending"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <local:MyMultiValueConverter x:Key="mymulticonverter"/>
+
+    </Window.Resources>
+    <Grid>
+        <StackPanel>
+            <!--集合的绑定 -->
+            <Button Content="集合绑定测试" FontSize="20"/>
+            <ListBox ItemsSource="{Binding p1.people}" DisplayMemberPath="MyName"/>
+            <TextBox x:Name="box1" />
+            <Button x:Name="btu1" Content="上面输入框1添加集合 2删除一个集合 3移动集合 4插入集合 5清空集合" Click="btu1_Click"/>
+            <!--集合视图的绑定并排序-静态资源 -->
+            <Button Content="集合视图的绑定并排序-静态资源" FontSize="20"/>
+            <ListBox ItemsSource="{Binding Source={StaticResource speople}}" DisplayMemberPath="Age"/>
+            <!--集合视图的绑定并排序-代码 -->
+            <Button Content="集合视图的绑定并排序-代码" FontSize="20"/>
+            <ListBox Name="box2" DisplayMemberPath="Age"/>
+            <!--集合视图的过滤 -->
+            <Button Content="集合视图的过滤" FontSize="20"/>
+            <ListBox Name="box3" DisplayMemberPath="Age"/>
+            <!--集合视图的分组 -->
+            <Button Content="集合视图的分组" FontSize="20"/>
+            <ListBox Name="box4" DisplayMemberPath="MyName">
+                <ListBox.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.HeaderTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                </ListBox.GroupStyle>
+            </ListBox>
+            <!--集合视图的主从绑定 -->
+            <Button Content="集合视图的主从绑定" FontSize="20"/>
+            <ListBox Name="box5"
+                     IsSynchronizedWithCurrentItem="True"
+                     DisplayMemberPath="MyName"/>
+            <ListBox Name="box6"
+                     DisplayMemberPath="Age"/>
+            <Button Content="测试鼠标移动 点一下 往下动一下" Click="Button_Click"/>
+            
+            <!--/表示引出集合中当前项 -->
+            <Button Content="{Binding p1.people/MyName}"/>
+            <!--多绑定 -->
+            <Button Content="多绑定" FontSize="20"/>
+            <TextBox x:Name="box7" />
+            <TextBox x:Name="box8" />
+            <TextBox x:Name="box9">
+                <TextBox.Text>
+                    <MultiBinding Converter="{StaticResource mymulticonverter}" StringFormat="{}{0}">
+                        <Binding ElementName="box7" Path="Text"/>
+                        <Binding ElementName="box8" Path="Text"/>
+                    </MultiBinding>
+                </TextBox.Text>
+            </TextBox>
+            <!--优先级绑定 测试绑定失败的显示FallbackValue-->
+            <Button Content="优先级绑定 测试绑定失败的显示FallbackValue" FontSize="20"/>
+            <TextBox x:Name="box10" Text="100"/>
+            <TextBox x:Name="box11">
+                <TextBox.Text>
+                    <PriorityBinding FallbackValue="1" >
+                        <Binding Path="p1.people/Ages" />
+                        <Binding Path="p1.people/MyNames" />
+                    </PriorityBinding >
+                </TextBox.Text>
+            </TextBox>
+
+            <!--测试绑定返回为null的显示TargetNullValue-->
+            <Button Content="测试绑定为空的显示TargetNullValue" FontSize="20"/>
+            <TextBox x:Name="box12">
+                <TextBox.Text>
+                    <PriorityBinding TargetNullValue="-1" >
+                        <Binding Path="nullTest" />
+                    </PriorityBinding >
+                </TextBox.Text>
+            </TextBox>
+        </StackPanel>
+    </Grid>
+</Window>

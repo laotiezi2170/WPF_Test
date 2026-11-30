@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Blend for Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StackPanel_Test", "StackPanel_Test\StackPanel_Test.csproj", "{78328542-FFFA-47A7-8124-DB9BB524F20A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{78328542-FFFA-47A7-8124-DB9BB524F20A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78328542-FFFA-47A7-8124-DB9BB524F20A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78328542-FFFA-47A7-8124-DB9BB524F20A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78328542-FFFA-47A7-8124-DB9BB524F20A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {99CBC2CF-AFD9-4E51-A45A-6BCDE7254139}
+	EndGlobalSection
+EndGlobal

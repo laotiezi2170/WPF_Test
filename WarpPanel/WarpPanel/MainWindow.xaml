@@ -1,0 +1,23 @@
+﻿<Window x:Class="WarpPanel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WarpPanel"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Border Width="auto" Height="100" HorizontalAlignment="Stretch" VerticalAlignment="Top" BorderBrush="Black" BorderThickness="3">
+            <WrapPanel Orientation="Horizontal" Width="350" ItemHeight="30" ItemWidth="50" HorizontalAlignment="Left">
+                <Button Content="按钮1" Background="#FF15CB1A"/> 
+                <Button Content="按钮2" Background="#FF1245C8"/>
+                <Button Content="按钮3" Background="#FFBD13F0"/>
+                <Button Content="按钮4" Background="#FFFF088E"/>
+                <Button Content="按钮5" Background="Red"/>
+                <Button Content="按钮6" Background="#FFFCFF04"/>
+                <Button Content="按钮7" Background="#FF00FF9A"/>
+                <Button Content="按钮8" Background="Red"/>
+            </WrapPanel>
+        </Border>
+    </Grid>
+</Window>

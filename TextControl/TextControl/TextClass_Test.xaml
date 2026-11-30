@@ -1,0 +1,30 @@
+﻿<Window x:Class="TextControl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TextControl"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <ScrollViewer>
+        <StackPanel>
+            <TextBlock Text="这是textblock的模块，我要测试模块换行的" TextWrapping="Wrap" FontSize="45" LineHeight="80"/>
+            <TextBlock Text="这是textblock的模块，我要测试模块裁剪的" TextTrimming="CharacterEllipsis"  FontSize="45" TextAlignment="Left"/>
+            <TextBox Text="这是textblock的模块，我要测试模块换行的" TextWrapping="Wrap" FontSize="45" AcceptsReturn="True" IsReadOnly="True"/>
+            <Label Name="这个是测试label的焦点控制的" Content="_T  ait+t键将焦点集中在下面一行文本中" Target="{Binding ElementName=text}" FontSize="20" />
+            <TextBox Name="text" Text="这个是焦点测试的文本 下面一行是密码框" FontSize="20" />
+            <PasswordBox PasswordChar="*" FontSize="20" Background="Red"/>
+            <RichTextBox>
+                <FlowDocument>
+                    <Paragraph>
+                        <Run Text="这是RichTextBox"/>
+                        <Bold>这是加粗文本</Bold>
+                        <Italic>这是斜体</Italic>
+                    </Paragraph>
+                </FlowDocument>
+            </RichTextBox>
+        </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

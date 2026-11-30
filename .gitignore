@@ -1,0 +1,5 @@
+# vs编译生成的文件
+bin/
+obj/
+*.user
+.vs/

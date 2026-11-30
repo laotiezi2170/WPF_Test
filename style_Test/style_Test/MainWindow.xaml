@@ -1,0 +1,57 @@
+﻿<Window x:Class="style_Test.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:style_Test"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style x:Key="btuStyle" TargetType="Button">
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="Foreground"  Value="Black"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style x:Key="btuStyle_Trig" TargetType="Button" BasedOn="{StaticResource btuStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter  Property="Background" Value="Red"/>
+                </Trigger>
+
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter  Property="Background" Value="Red"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="btuStyle_DataTrig" TargetType="Button" BasedOn="{StaticResource btuStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Condition.IntVar}" Value="1">
+                    <Setter  Property="Background" Value="Blue"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="btuStyle_MuiTrig" TargetType="Button" BasedOn="{StaticResource btuStyle}">
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions >
+                        <Condition Binding="{Binding Condition1.IntVar}" Value="1"/>
+                        <Condition Binding="{Binding Condition2.IntVar}" Value="1"/>
+                    </MultiDataTrigger.Conditions>
+
+                    <Setter Property="FontSize" Value="15"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <StackPanel>
+            <Button Name="btu1" Content="风格1" Style="{StaticResource btuStyle}"/>
+            <Button Content="风格2--控件内部属性变化触发器" Style="{StaticResource btuStyle_Trig}"/>
+            <Button Content="风格2--数据触发器 点击我，操作数据发生变化" Style="{StaticResource btuStyle_DataTrig}" Click="Button_Click"/>
+            <Button Content="风格3--多个数据触发器 点击我和上面的，操作数据发生变化" Style="{StaticResource btuStyle_MuiTrig}" Click="Button_Click_1"/>
+        </StackPanel>
+    </Grid>
+</Window>

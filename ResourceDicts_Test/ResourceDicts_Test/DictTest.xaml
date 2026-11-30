@@ -1,0 +1,11 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <SolidColorBrush x:Key="MySolid" Color="WhiteSmoke"/>
+    <x:Array x:Key="MyArr" Type="{x:Type sys:String}">
+        <sys:String>苹果</sys:String>
+        <sys:String>香蕉</sys:String>
+        <sys:String>橘子</sys:String>
+    </x:Array>
+    
+</ResourceDictionary>

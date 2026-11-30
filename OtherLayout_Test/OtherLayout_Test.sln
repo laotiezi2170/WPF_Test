@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Blend for Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OtherLayout_Test", "OtherLayout_Test\OtherLayout_Test.csproj", "{B1685713-ED26-45AD-AF43-8BC45DF4A376}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B1685713-ED26-45AD-AF43-8BC45DF4A376}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1685713-ED26-45AD-AF43-8BC45DF4A376}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1685713-ED26-45AD-AF43-8BC45DF4A376}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1685713-ED26-45AD-AF43-8BC45DF4A376}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1E349C01-8BBF-4BA7-B065-7684C1F3489B}
+	EndGlobalSection
+EndGlobal

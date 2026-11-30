@@ -1,0 +1,44 @@
+﻿<Window x:Class="RoutedEvent_Test.InternalRoutedEvent"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RoutedEvent_Test"
+        mc:Ignorable="d"
+        Title="InternalRoutedEvent" Height="450" Width="800"
+        Name="w1"
+        >
+    <Grid>
+        <StackPanel Name="stack">
+            <Button Name="but1" Content="内置鼠标事件" 
+                    PreviewMouseLeftButtonDown="Button_MouseLeftButtonDown" 
+                    PreviewMouseLeftButtonUp="Button_MouseLeftButtonUp"
+                    PreviewMouseRightButtonDown="Button_PreviewMouseRightButtonDown"
+                    PreviewMouseRightButtonUp="Button_PreviewMouseRightButtonUp"
+                    PreviewMouseDown="Button_PreviewMouseDown"
+                    PreviewMouseUp="Button_PreviewMouseUp"
+                    MouseWheel="Button_MouseWheel"
+                    MouseEnter="Button_MouseEnter"
+                    MouseLeave="Button_MouseLeave"
+                    MouseMove="but1_MouseMove"
+                    />
+            <TextBox Name="text3" />
+            <TextBox Name="text1"/>
+            <Button Name="but2" Content="测试捕获鼠标事件" Click="but2_Click"/>
+            <TextBlock Name="text2"/>
+            <Button Name="but3" Content="拖动事件" PreviewMouseMove="but3_MouseMove" GiveFeedback="but3_GiveFeedback" />
+            <TextBlock Name="text4" AllowDrop="True" 
+                       PreviewDragEnter="text4_PreviewDragEnter" 
+                       PreviewDragOver="text4_PreviewDragOver" 
+                       PreviewDrop="text4_PreviewDrop"/>
+            <Button Name="but4" Content="键盘事件 按下ctrl+s来触发文本显示" 
+                    PreviewKeyDown="text5_PreviewKeyDown" 
+                    PreviewKeyUp="text5_PreviewKeyUp"
+                    PreviewTextInput="but4_PreviewTextInput"/>
+            <TextBlock Name="text5" />
+            <Button Name="but5" Content="生命周期相关的事件" Loaded="but5_Loaded" Unloaded="but5_Unloaded"/>
+            <TextBlock Name="text6" />
+        </StackPanel>
+        
+    </Grid>
+</Window>

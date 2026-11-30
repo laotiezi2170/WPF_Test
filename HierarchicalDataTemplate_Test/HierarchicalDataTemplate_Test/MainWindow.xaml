@@ -1,0 +1,64 @@
+﻿<Window x:Class="HierarchicalDataTemplate_Test.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HierarchicalDataTemplate_Test"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <HierarchicalDataTemplate DataType="{x:Type local:ClassNode}" ItemsSource="{Binding Children}">
+            <StackPanel >
+                <TextBlock Text="{Binding Title}"/>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type local:GroupNode}" ItemsSource="{Binding Children}">
+            <StackPanel >
+                <TextBlock Text="{Binding Title}"/>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <DataTemplate DataType="{x:Type local:MyClass}">
+            <StackPanel >
+                <TextBlock Text="{Binding MyGrade}"/>
+                <TextBlock Text="{Binding MyClassVar}"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type local:Teacher}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Name}"/>
+                <TextBlock Text="{Binding Subject}"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type local:Student}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Name}"/>
+                <TextBlock Text="{Binding ID}"/>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid>
+        <StackPanel>
+            <TextBlock Text="层次模板测试--手动写固定值" FontSize="20" HorizontalAlignment="Center"  />
+            <TreeView >
+                <TreeViewItem Header="父节点1">
+                    <TreeViewItem Header="子节点1">
+                        <TreeViewItem Header="孙节点1"/>
+                    </TreeViewItem>
+                    <TreeViewItem Header="子节点2">
+                        <TreeViewItem Header="孙节点2"/>
+                    </TreeViewItem>
+                    <TreeViewItem Header="子节点2"/>
+                </TreeViewItem>
+                <TreeViewItem Header="父节点2"/>
+            </TreeView>
+            <TextBlock Text="层次模板测试--手绑定数据" FontSize="20" HorizontalAlignment="Center"  />
+            <TreeView Name="displayClassView">
+                
+            </TreeView>
+        </StackPanel>
+    </Grid>
+</Window>
